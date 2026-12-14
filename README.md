@@ -408,8 +408,6 @@ git clone https://github.com/tsaiisa/travel-mystery-box.git
 cd travel-mystery-box
 ```
 
-請將 YOUR_REPOSITORY_URL 替換為實際 Repository 網址。
-
 ### 3. 安裝 npm 套件
 
 ```bash
