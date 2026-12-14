@@ -1,0 +1,137 @@
+{
+  "project": "Travel Mystery Box",
+  "testType": "Local System API Test",
+  "timestamp": "2026-12-14T15:30:11.074Z",
+  "environment": "win32",
+  "hardwareMode": "simulation",
+  "total": 25,
+  "passed": 25,
+  "failed": 0,
+  "results": [
+    {
+      "name": "Homepage",
+      "status": "PASS",
+      "durationMs": 5
+    },
+    {
+      "name": "Main JavaScript",
+      "status": "PASS",
+      "durationMs": 4
+    },
+    {
+      "name": "Stylesheet",
+      "status": "PASS",
+      "durationMs": 4
+    },
+    {
+      "name": "Destination database",
+      "status": "PASS",
+      "durationMs": 4
+    },
+    {
+      "name": "Hardware frontend module",
+      "status": "PASS",
+      "durationMs": 3
+    },
+    {
+      "name": "System health API",
+      "status": "PASS",
+      "durationMs": 2
+    },
+    {
+      "name": "System information API",
+      "status": "PASS",
+      "durationMs": 2
+    },
+    {
+      "name": "Hardware health",
+      "status": "PASS",
+      "durationMs": 2
+    },
+    {
+      "name": "Hardware status",
+      "status": "PASS",
+      "durationMs": 3
+    },
+    {
+      "name": "Initial hardware reset",
+      "status": "PASS",
+      "durationMs": 3
+    },
+    {
+      "name": "LED ON",
+      "status": "PASS",
+      "durationMs": 4
+    },
+    {
+      "name": "LED OFF",
+      "status": "PASS",
+      "durationMs": 3
+    },
+    {
+      "name": "Buzzer ON",
+      "status": "PASS",
+      "durationMs": 3
+    },
+    {
+      "name": "Buzzer OFF",
+      "status": "PASS",
+      "durationMs": 4
+    },
+    {
+      "name": "Trigger hardware button",
+      "status": "PASS",
+      "durationMs": 3
+    },
+    {
+      "name": "Automatic buzzer OFF",
+      "status": "PASS",
+      "durationMs": 1013
+    },
+    {
+      "name": "Automatic LED OFF",
+      "status": "PASS",
+      "durationMs": 3020
+    },
+    {
+      "name": "Second button trigger",
+      "status": "PASS",
+      "durationMs": 6
+    },
+    {
+      "name": "Final hardware reset",
+      "status": "PASS",
+      "durationMs": 2
+    },
+    {
+      "name": "Invalid LED input",
+      "status": "PASS",
+      "durationMs": 2
+    },
+    {
+      "name": "Invalid buzzer input",
+      "status": "PASS",
+      "durationMs": 2
+    },
+    {
+      "name": "Private file: /.env",
+      "status": "PASS",
+      "durationMs": 1
+    },
+    {
+      "name": "Private file: /package.json",
+      "status": "PASS",
+      "durationMs": 1
+    },
+    {
+      "name": "Private file: /server/server.js",
+      "status": "PASS",
+      "durationMs": 1
+    },
+    {
+      "name": "Private file: /hardware/hardwareController.js",
+      "status": "PASS",
+      "durationMs": 1
+    }
+  ]
+}

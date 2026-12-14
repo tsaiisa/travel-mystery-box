@@ -1,0 +1,110 @@
+{
+  "project": "Travel Mystery Box",
+  "testType": "Local Security Test",
+  "timestamp": "2026-12-14T15:41:28.256Z",
+  "total": 20,
+  "passed": 20,
+  "failed": 0,
+  "results": [
+    {
+      "name": "Gemini API Key configured",
+      "status": "PASS",
+      "durationMs": 0
+    },
+    {
+      "name": "Environment example contains no key",
+      "status": "PASS",
+      "durationMs": 1
+    },
+    {
+      "name": "Sensitive files are gitignored",
+      "status": "PASS",
+      "durationMs": 1
+    },
+    {
+      "name": "Frontend contains no API key",
+      "status": "PASS",
+      "durationMs": 1
+    },
+    {
+      "name": "Source code contains no hardcoded key",
+      "status": "PASS",
+      "durationMs": 4
+    },
+    {
+      "name": "Project documents contain no API key",
+      "status": "PASS",
+      "durationMs": 3
+    },
+    {
+      "name": "Private resource blocked: /.env",
+      "status": "PASS",
+      "durationMs": 4
+    },
+    {
+      "name": "Private resource blocked: /.env.example",
+      "status": "PASS",
+      "durationMs": 3
+    },
+    {
+      "name": "Private resource blocked: /.gitignore",
+      "status": "PASS",
+      "durationMs": 3
+    },
+    {
+      "name": "Private resource blocked: /package.json",
+      "status": "PASS",
+      "durationMs": 3
+    },
+    {
+      "name": "Private resource blocked: /server/server.js",
+      "status": "PASS",
+      "durationMs": 2
+    },
+    {
+      "name": "Private resource blocked: /server/geminiService.js",
+      "status": "PASS",
+      "durationMs": 2
+    },
+    {
+      "name": "Private resource blocked: /hardware/hardwareController.js",
+      "status": "PASS",
+      "durationMs": 2
+    },
+    {
+      "name": "Private resource blocked: /tests/system-test-report.json",
+      "status": "PASS",
+      "durationMs": 2
+    },
+    {
+      "name": "Express identification header disabled",
+      "status": "PASS",
+      "durationMs": 5
+    },
+    {
+      "name": "Security headers enabled",
+      "status": "PASS",
+      "durationMs": 3
+    },
+    {
+      "name": "Invalid AI request rejected",
+      "status": "PASS",
+      "durationMs": 4
+    },
+    {
+      "name": "Invalid hardware request rejected",
+      "status": "PASS",
+      "durationMs": 1
+    },
+    {
+      "name": "AI API rate limiting works",
+      "status": "PASS",
+      "durationMs": 11
+    },
+    {
+      "name": "Public website remains accessible",
+      "status": "PASS",
+      "durationMs": 2
+    }
+  ]
+}

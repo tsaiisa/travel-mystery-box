@@ -1,0 +1,56 @@
+
+[Unit]
+Description=Travel Mystery Box Web Server
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+
+User=__USER__
+
+WorkingDirectory=__PROJECT_DIR__
+
+ExecStart=/bin/bash __PROJECT_DIR__/deployment/start.sh
+
+Environment=NODE_ENV=production
+Environment=HARDWARE_MODE=simulation
+Environment=PATH=__NODE_BIN_DIR__:/usr/local/bin:/usr/bin:/bin
+
+Restart=on-failure
+RestartSec=5
+
+TimeoutStopSec=20
+
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target
+
+[Unit]
+Description=Travel Mystery Box Web Server
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+
+User=__USER__
+
+WorkingDirectory=__PROJECT_DIR__
+
+ExecStart=/bin/bash __PROJECT_DIR__/deployment/start.sh
+
+Environment=NODE_ENV=production
+Environment=HARDWARE_MODE=simulation
+Environment=PATH=__NODE_BIN_DIR__:/usr/local/bin:/usr/bin:/bin
+
+Restart=on-failure
+RestartSec=5
+
+TimeoutStopSec=20
+
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target

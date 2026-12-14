@@ -1,0 +1,1419 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>旅行盲盒 | Travel Mystery Box</title>
+    <link rel="stylesheet" href="styles.css">
+    <!-- Leaflet 地圖 CSS -->
+    <link
+        rel="stylesheet"
+        href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    />
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="logo">✈️ Travel Mystery Box</div>
+        <nav>
+            <a href="#">首頁</a>
+            <a href="#travel-form">旅行盲盒</a>
+            <a href="#about">關於我們</a>
+            <a href="#travel-records">我的旅行手帳</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="hero-tag">EXPLORE THE UNKNOWN</div>
+        <div class="hero-icon">🧳</div>
+        <h1>下一站，交給未知！</h1>
+        <p class="english-title">Your next adventure starts here.</p>
+        <p>不必煩惱去哪裡，讓旅行盲盒為你揭開下一段旅程。</p>
+        <a href="#travel-form" class="start-button">
+            🎁 開始我的冒險
+        </a>
+    </section>
+
+    <main class="container">
+
+        <section id="travel-form" class="form-card">
+
+            <h2>🗺️ 設定你的旅行條件</h2>
+            <p class="subtitle">告訴我們你的偏好，剩下的交給旅行盲盒！</p>
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label for="departure">📍 出發地</label>
+                    <select id="departure">
+                        <option value="桃園">桃園</option>
+                        <option value="台北">台北</option>
+                        <option value="新竹">新竹</option>
+                        <option value="台中">台中</option>
+                        <option value="台南">台南</option>
+                        <option value="高雄">高雄</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="budget">💰 每人預算</label>
+                    <select id="budget">
+                        <option value="1500">NT$ 1,500</option>
+                        <option value="3000" selected>NT$ 3,000</option>
+                        <option value="5000">NT$ 5,000</option>
+                        <option value="10000">NT$ 10,000</option>
+                        <option value="999999">不限預算</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="days">📅 旅行天數</label>
+                    <select id="days">
+                        <option value="1">一日遊</option>
+                        <option value="2">兩天一夜</option>
+                        <option value="3">三天兩夜</option>
+                        <option value="4">四天三夜</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="people">👥 旅行人數</label>
+                    <select id="people">
+                        <option value="1">一個人</option>
+                        <option value="2">兩個人</option>
+                        <option value="3">三個人</option>
+                        <option value="4">四個人</option>
+                        <option value="5">五個人以上</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="transport">🚆 交通方式</label>
+                    <select id="transport">
+                        <option value="不限">不限</option>
+                        <option value="大眾運輸">大眾運輸</option>
+                        <option value="汽車">汽車</option>
+                        <option value="機車">機車</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="style">🌈 旅行風格</label>
+                    <select id="style">
+                        <option value="不限">不限，給我驚喜</option>
+                        <option value="美食">美食探索</option>
+                        <option value="自然">自然風景</option>
+                        <option value="文化">人文歷史</option>
+                        <option value="冒險">戶外冒險</option>
+                        <option value="放鬆">療癒放鬆</option>
+                    </select>
+                </div>
+
+            </div>
+
+        <!-- 旅行出發日期 -->
+
+        <div class="travel-date-field">
+
+            <label for="travel-date">
+
+                📅 預計出發日期
+
+            </label>
+
+            <input
+                type="date"
+                id="travel-date"
+            >
+
+            <small>
+
+                選擇出發日期，系統將提供旅行期間的天氣預報。
+
+            </small>
+
+        </div>
+
+            <button id="draw-button" class="draw-button">
+                🎁 開啟我的旅行盲盒
+            </button>
+
+        </section>
+
+        <section id="result" class="result-card hidden">
+            <div class="result-icon">🎉</div>
+            <h2>你的下一站是...</h2>
+            <h3 id="destination-name"></h3>
+            <p id="destination-description"></p>
+
+            <p id="candidate-count"></p>
+
+            <div class="budget-box">
+
+                <h3>💰 旅遊預算估算</h3>
+
+                <p>每人預估總費用</p>
+
+                <h2 id="total-budget">NT$ 0</h2>
+
+                <div class="budget-row">
+                    <span>交通費</span>
+                    <strong id="transport-cost"></strong>
+                </div>
+
+                <div class="budget-row">
+                    <span>餐飲費</span>
+                    <strong id="food-cost"></strong>
+                </div>
+
+                <div class="budget-row">
+                    <span>住宿費</span>
+                    <strong id="hotel-cost"></strong>
+                </div>
+
+                <div class="budget-row">
+                    <span>景點及活動費</span>
+                    <strong id="activity-cost"></strong>
+                </div>
+
+                <p id="budget-status"></p>
+
+                <p id="group-budget"></p>
+
+                <small>
+                    ※ 費用為系統初步估算，實際價格依日期、
+                    交通及住宿選擇而有所不同。
+                </small>
+
+            </div>
+
+            <div class="attractions-box">
+                <h3>📍 推薦旅遊景點</h3>
+                <div id="attractions-list"></div>
+            </div>
+
+            <div class="mission-box">
+                <h3>🎯 旅行驚喜任務</h3>
+                <p id="mission"></p>
+            </div>
+
+<!-- =================================
+     旅行地圖
+================================== -->
+
+<!-- =================================
+     旅行天氣資訊
+================================== -->
+
+<div class="weather-section">
+
+    <div class="weather-label">
+
+        TRAVEL WEATHER
+
+    </div>
+
+    <h2>🌤️ 旅行天氣資訊</h2>
+
+    <p id="weather-destination">
+
+        尚未選擇目的地
+
+    </p>
+
+    <!-- 天氣載入中 -->
+
+    <div id="weather-loading"
+         class="ai-loading hidden">
+
+        <div class="ai-spinner"></div>
+
+        <p>正在取得目的地天氣...</p>
+
+    </div>
+
+    <!-- 天氣錯誤訊息 -->
+
+    <p id="weather-error"
+       class="ai-error hidden">
+    </p>
+
+    <!-- 天氣主要內容 -->
+
+    <div id="weather-content"
+         class="hidden">
+
+        <!-- 目前天氣 -->
+
+        <div class="weather-current">
+
+            <div id="weather-icon"
+                 class="weather-main-icon">
+
+                🌤️
+
+            </div>
+
+            <div>
+
+                <div id="weather-temperature"
+                     class="weather-temperature">
+
+                    --°C
+
+                </div>
+
+                <p id="weather-description">
+
+                    --
+
+                </p>
+
+            </div>
+
+        </div>
+
+        <!-- 目前天氣詳細資料 -->
+
+        <div class="weather-details">
+
+            <div>
+
+                <span>🌡️ 體感溫度</span>
+
+                <strong id="weather-feels-like">
+                    --
+                </strong>
+
+            </div>
+
+            <div>
+
+                <span>💧 相對濕度</span>
+
+                <strong id="weather-humidity">
+                    --
+                </strong>
+
+            </div>
+
+            <div>
+
+                <span>💨 風速</span>
+
+                <strong id="weather-wind">
+                    --
+                </strong>
+
+            </div>
+
+        </div>
+
+        <!-- 七天天氣預報 -->
+
+        <h3>📆 未來七天天氣預報</h3>
+
+        <div id="weather-forecast"
+             class="weather-forecast">
+        </div>
+
+        <!-- 旅行期間天氣 -->
+
+        <h3>🧳 旅行期間天氣</h3>
+
+        <div id="trip-weather-list">
+        </div>
+
+        <!-- 旅行準備建議 -->
+
+        <div class="weather-advice">
+
+            <h3>🎒 旅行準備建議</h3>
+
+            <div id="weather-advice-content">
+            </div>
+
+        </div>
+
+        <p id="weather-updated"
+           class="weather-source">
+        </p>
+
+        <p class="weather-source">
+
+            天氣資料來源：
+
+            <a href="https://open-meteo.com/"
+               target="_blank"
+               rel="noopener noreferrer">
+
+                Open-Meteo
+
+            </a>
+
+            。預報僅供參考，出發前請再次確認。
+
+        </p>
+
+    </div>
+
+    <button id="refresh-weather-button"
+            class="weather-refresh-button"
+            type="button">
+
+        🔄 更新天氣資訊
+
+    </button>
+
+</div>
+
+<div class="travel-map-section">
+
+    <div class="map-label">
+
+        EXPLORE YOUR DESTINATION
+
+    </div>
+
+    <h2>📍 我的旅行地圖</h2>
+
+    <p class="map-description">
+
+        探索這次旅行盲盒的目的地，
+        發現更多值得造訪的地方！
+
+    </p>
+
+    <div class="map-destination-info">
+
+        <span>🚩 本次旅行目的地：</span>
+
+        <strong id="map-destination-name">
+
+            尚未抽選
+
+        </strong>
+
+    </div>
+
+    <!-- Leaflet 地圖 -->
+
+    <div id="travel-map"></div>
+
+    <!-- 地圖操作按鈕 -->
+
+    <div class="map-controls">
+
+        <button id="reset-map-button"
+                class="map-control-button"
+                type="button">
+
+            🗺️ 查看全台灣
+
+        </button>
+
+        <button id="focus-map-button"
+                class="map-control-button"
+                type="button">
+
+            📍 回到目的地
+
+        </button>
+
+    </div>
+
+    <!-- 地圖圖例 -->
+
+    <div class="map-legend">
+
+        <span>
+
+            <i class="legend-dot destination-dot"></i>
+
+            旅行目的地
+
+        </span>
+
+        <span>
+
+            <i class="legend-dot attraction-dot"></i>
+
+            推薦景點
+
+        </span>
+
+        <span>
+
+            <i class="legend-dot ai-dot"></i>
+
+                    AI 推薦景點
+
+                </span>
+
+            </div>
+
+            <!-- 地圖狀態 -->
+
+            <p id="map-status"
+            class="map-status"
+            aria-live="polite">
+
+                抽選目的地後即可探索旅行地圖。
+
+            </p>
+
+            <!-- 推薦景點導航清單 -->
+
+            <div id="map-attractions-list"></div>
+
+        </div>
+
+
+        <!-- AI 專屬旅行行程 -->
+
+        <div class="ai-section">
+
+            <div class="ai-label">
+                ✨ POWERED BY GEMINI AI
+            </div>
+
+            <h2>AI 專屬旅行規劃</h2>
+
+            <p class="ai-description">
+                讓人工智慧根據你的旅行條件，
+                打造獨一無二的專屬旅程！
+            </p>
+
+            <button id="generate-ai-button"
+                    class="ai-button">
+
+                ✨ 生成我的 AI 旅行行程
+
+            </button>
+
+            <!-- AI 載入動畫 -->
+
+            <div id="ai-loading"
+                class="ai-loading hidden">
+
+                <div class="ai-spinner"></div>
+
+                <h3>AI 正在規劃你的旅行...</h3>
+
+                <p>正在安排景點、美食與交通方式</p>
+
+                <small>生成行程可能需要一些時間。</small>
+
+            </div>
+
+            <!-- AI 錯誤訊息 -->
+
+            <div id="ai-error"
+                class="ai-error hidden">
+
+            </div>
+
+            <!-- AI 行程結果 -->
+
+            <div id="ai-result"
+                class="ai-result hidden">
+
+                <h3>🗓️ 我的專屬旅行行程</h3>
+
+                <div id="ai-itinerary"></div>
+
+
+        <!-- =================================
+            AI 行程地圖
+        ================================== -->
+
+        <div class="ai-map-section">
+
+            <p class="ai-map-label">
+
+                AI TRAVEL MAP
+
+            </p>
+
+            <h3>🗺️ AI 專屬行程地圖</h3>
+
+            <p class="ai-map-description">
+
+                將 AI 規劃的每日旅行行程轉換成地圖，
+                輕鬆掌握景點位置與造訪順序。
+
+            </p>
+
+            <button id="generate-ai-map-button"
+                    class="ai-map-button"
+                    type="button">
+
+                ✨ 生成 AI 行程地圖
+
+            </button>
+
+            <div id="ai-map-loading"
+                class="ai-loading hidden">
+
+                <div class="ai-spinner"></div>
+
+                <p id="ai-map-progress">
+
+                    正在整理每日旅行景點...
+
+                </p>
+
+            </div>
+
+            <p id="ai-map-error"
+            class="ai-error hidden">
+            </p>
+
+            <div id="ai-map-content"
+                class="hidden">
+
+                <!-- 每日行程切換按鈕 -->
+
+                <div id="ai-day-tabs"
+                    class="ai-day-tabs">
+                </div>
+
+                <!-- AI 行程地圖 -->
+
+                <div id="ai-travel-map"></div>
+
+                <p id="ai-map-status"
+                class="map-status"
+                aria-live="polite">
+                </p>
+
+                <!-- 每日景點清單 -->
+
+                <div id="ai-map-attractions-list">
+                </div>
+
+                <!-- 每日導航 -->
+
+                <div id="ai-route-actions">
+                </div>
+
+                <p class="map-source-note">
+
+                    景點座標來源：OpenStreetMap / Nominatim。
+                    AI 景點及路線僅供參考，
+                    實際位置及交通資訊請再次確認。
+
+                </p>
+
+            </div>
+
+        </div>
+
+
+                <div class="ai-notice">
+
+                    ※ 本行程由 AI 自動生成。
+                    景點、交通、住宿及費用資訊
+                    請於出發前再次確認。
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+<!-- =================================
+     訂房訂票平台整合
+================================== -->
+
+<div id="booking-section"
+     class="booking-section hidden">
+
+    <div class="booking-label">
+        BOOK YOUR ADVENTURE
+    </div>
+
+    <h2>✈️ 預訂我的命定旅程</h2>
+
+    <p class="booking-description">
+        準備好出發了嗎？
+        依照你的旅行條件，探索適合的住宿、
+        交通及旅遊體驗！
+    </p>
+
+    <!-- 旅行預訂資訊 -->
+
+    <div class="booking-summary">
+
+        <h3 id="booking-destination">
+            📍 尚未選擇目的地
+        </h3>
+
+        <div class="booking-summary-grid">
+
+            <div>
+                <span>📅 出發日期</span>
+                <strong id="booking-start-date">--</strong>
+            </div>
+
+            <div>
+                <span>📅 返程日期</span>
+                <strong id="booking-end-date">--</strong>
+            </div>
+
+            <div>
+                <span>👥 旅行人數</span>
+                <strong id="booking-people">--</strong>
+            </div>
+
+            <div>
+                <span>🌙 住宿晚數</span>
+                <strong id="booking-nights">--</strong>
+            </div>
+
+            <div>
+                <span>🚆 交通方式</span>
+                <strong id="booking-transport">--</strong>
+            </div>
+
+            <div>
+                <span>💰 每人預算</span>
+                <strong id="booking-budget">--</strong>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- 住宿預訂 -->
+
+    <div id="hotel-booking-section">
+
+        <h3>🏨 住宿預訂</h3>
+
+        <p id="hotel-booking-info"
+           class="booking-hint">
+        </p>
+
+        <div id="hotel-booking-list"
+             class="booking-platform-grid">
+        </div>
+
+    </div>
+
+    <!-- 交通訂票 -->
+
+    <div class="booking-category">
+
+        <h3>🚆 交通訂票</h3>
+
+        <p id="transport-booking-info"
+           class="booking-hint">
+        </p>
+
+        <div id="transport-booking-list"
+             class="booking-platform-grid">
+        </div>
+
+    </div>
+
+    <!-- 景點門票及旅遊體驗 -->
+
+    <div class="booking-category">
+
+        <h3>🎟️ 景點門票與旅遊體驗</h3>
+
+        <div id="activity-booking-list"
+             class="booking-platform-grid">
+        </div>
+
+    
+<!-- =================================
+     訂房訂票平台整合
+================================== -->
+
+<div id="booking-section"
+     class="booking-section hidden">
+
+    <div class="booking-label">
+        BOOK YOUR ADVENTURE
+    </div>
+
+    <h2>✈️ 預訂我的命定旅程</h2>
+
+    <p class="booking-description">
+        準備好出發了嗎？
+        依照你的旅行條件，探索適合的住宿、
+        交通及旅遊體驗！
+    </p>
+
+    <!-- 旅行預訂資訊 -->
+
+    <div class="booking-summary">
+
+        <h3 id="booking-destination">
+            📍 尚未選擇目的地
+        </h3>
+
+        <div class="booking-summary-grid">
+
+            <div>
+                <span>📅 出發日期</span>
+                <strong id="booking-start-date">--</strong>
+            </div>
+
+            <div>
+                <span>📅 返程日期</span>
+                <strong id="booking-end-date">--</strong>
+            </div>
+
+            <div>
+                <span>👥 旅行人數</span>
+                <strong id="booking-people">--</strong>
+            </div>
+
+            <div>
+                <span>🌙 住宿晚數</span>
+                <strong id="booking-nights">--</strong>
+            </div>
+
+            <div>
+                <span>🚆 交通方式</span>
+                <strong id="booking-transport">--</strong>
+            </div>
+
+            <div>
+                <span>💰 每人預算</span>
+                <strong id="booking-budget">--</strong>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- 住宿預訂 -->
+
+    <div id="hotel-booking-section">
+
+        <h3>🏨 住宿預訂</h3>
+
+        <p id="hotel-booking-info"
+           class="booking-hint">
+        </p>
+
+        <div id="hotel-booking-list"
+             class="booking-platform-grid">
+        </div>
+
+    </div>
+
+    <!-- 交通訂票 -->
+
+    <div class="booking-category">
+
+        <h3>🚆 交通訂票</h3>
+
+        <p id="transport-booking-info"
+           class="booking-hint">
+        </p>
+
+        <div id="transport-booking-list"
+             class="booking-platform-grid">
+        </div>
+
+    </div>
+
+    <!-- 景點門票及旅遊體驗 -->
+
+    <div class="booking-category">
+
+        <h3>🎟️ 景點門票與旅遊體驗</h3>
+
+        <div id="activity-booking-list"
+             class="booking-platform-grid">
+        </div>
+
+    </div>
+
+        <!-- 預訂注意事項 -->
+
+        <div class="booking-notice">
+
+            <strong>📌 預訂小提醒</strong>
+
+            <p>
+                本網站提供旅行規劃及第三方平台搜尋連結，
+                不直接販售住宿、車票或景點門票。
+            </p>
+
+            <p>
+                實際價格、日期、空房、票券及取消規定，
+                請以各預訂平台顯示的資訊為準。
+            </p>
+
+        </div>
+
+    </div>
+
+
+        <!-- 收藏旅行計畫 -->
+
+        <button id="favorite-button"
+                class="favorite-button"
+                type="button">
+
+            🤍 收藏這趟旅行
+
+        </button>
+
+        <p id="favorite-message"
+        class="favorite-message"
+        aria-live="polite">
+        </p>
+
+            <button id="redraw-button" class="secondary-button">
+                🔄 重新抽選
+            </button>
+        </section>
+
+        <section id="about" class="about-section">
+            <h2>為什麼選擇旅行盲盒？</h2>
+
+            <div class="feature-grid">
+
+                <div class="feature-card">
+                    <div class="feature-icon">⏳</div>
+                    <h3>節省時間</h3>
+                    <p>減少搜尋與比較旅遊資訊的時間。</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">🎁</div>
+                    <h3>驚喜探索</h3>
+                    <p>發現從未考慮過的旅遊目的地。</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">✨</div>
+                    <h3>個人化旅行</h3>
+                    <p>依照你的預算與旅行偏好進行推薦。</p>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+
+<!-- 我的旅行紀錄 -->
+
+<section id="travel-records"
+         class="records-section">
+
+    <div class="records-heading">
+
+        <p class="records-label">
+            MY TRAVEL JOURNAL
+        </p>
+
+        <h2>📖 我的旅行手帳</h2>
+
+        <p>
+            收藏每一份旅行驚喜，
+            留下屬於自己的旅行紀錄。
+        </p>
+
+    </div>
+
+    <!-- 頁籤切換 -->
+
+    <div class="records-tabs">
+
+        <button id="favorites-tab"
+                class="records-tab active"
+                type="button">
+
+            ❤️ 我的收藏
+            (<span id="favorites-count">0</span>)
+
+        </button>
+
+        <button id="history-tab"
+                class="records-tab"
+                type="button">
+
+            🕒 歷史紀錄
+            (<span id="history-count">0</span>)
+
+        </button>
+
+    </div>
+
+    <!-- 收藏清單 -->
+
+    <div id="favorites-panel">
+
+        <div id="favorites-list"
+             class="records-list">
+        </div>
+
+    </div>
+
+    <!-- 歷史紀錄清單 -->
+
+    <div id="history-panel"
+         class="hidden">
+
+        <button id="clear-history-button"
+                class="clear-history-button"
+                type="button">
+
+            🗑️ 清除全部歷史紀錄
+
+        </button>
+
+        <div id="history-list"
+             class="records-list">
+        </div>
+
+    </div>
+
+</section>
+
+    <footer>
+        <p>✈️ Travel Mystery Box 旅行盲盒</p>
+        <p>每一次開箱，都是一場新的冒險。</p>
+        <p>© 2026 Travel Mystery Box</p>
+    </footer>
+
+<!-- 旅行盲盒開箱動畫 -->
+
+<div id="opening-overlay"
+     class="opening-overlay hidden"
+     role="status"
+     aria-live="polite">
+
+    <div class="opening-card">
+
+        <p class="opening-tag">
+            TRAVEL MYSTERY BOX
+        </p>
+
+        <h2 id="opening-title">
+            正在尋找你的命定旅程...
+        </h2>
+
+        <div id="gift-box" class="gift-box">
+            🎁
+        </div>
+
+        <div id="opening-countdown">
+            3
+        </div>
+
+        <p id="opening-message">
+            正在準備你的旅行驚喜！
+        </p>
+
+    </div>
+
+</div>
+
+<div id="confetti-container"></div>
+
+    <!-- Leaflet 地圖 JavaScript -->
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="destinations.js"></script>
+    <script src="app.js"></script>
+
+
+    <!-- =====================================
+        Raspberry Pi 5 虛擬硬體控制面板
+    ====================================== -->
+
+    <section id="hardware-panel" class="hw-panel">
+
+    <div class="hw-header">
+
+        <div class="hw-header-icon">💻</div>
+
+        <div class="hw-header-text">
+        <h2>智慧盲盒控制中心 2.0</h2>
+        <p>Travel Mystery Box × Raspberry Pi 5</p>
+        </div>
+
+        <span id="hw-connection-badge"
+            class="hw-badge">
+        連線中...
+        </span>
+
+    </div>
+
+    <div class="hw-description">
+        透過虛擬硬體控制面板，體驗智慧旅行盲盒的
+        IoT 裝置互動功能。
+    </div>
+
+    <!-- 裝置資訊 -->
+
+    <div class="hw-info-grid">
+
+        <div class="hw-info-card">
+        <span>執行模式</span>
+        <strong id="hw-mode">讀取中...</strong>
+        </div>
+
+        <div class="hw-info-card">
+        <span>實體裝置</span>
+        <strong id="hw-connected">讀取中...</strong>
+        </div>
+
+        <div class="hw-info-card">
+        <span>裝置名稱</span>
+        <strong id="hw-device">Raspberry Pi 5</strong>
+        </div>
+
+        <div class="hw-info-card">
+        <span>運作狀態</span>
+        <strong id="hw-status">讀取中...</strong>
+        </div>
+
+    </div>
+
+    <!-- 虛擬 Raspberry Pi 裝置 -->
+
+    <div class="hw-board-area">
+
+        <div class="hw-board">
+
+        <div class="hw-board-title">
+            Raspberry Pi 5
+        </div>
+
+        <div class="hw-gpio">
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+
+        <div class="hw-chip">
+            <span>BCM2712</span>
+            <small>CPU</small>
+        </div>
+
+        <div class="hw-board-led"
+            id="hw-board-led">
+        </div>
+
+        <div class="hw-board-buzzer"
+            id="hw-board-buzzer">
+            🔊
+        </div>
+
+        <div class="hw-usb-port hw-usb-one"></div>
+        <div class="hw-usb-port hw-usb-two"></div>
+
+        <div class="hw-board-bottom">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+
+        </div>
+
+        <p class="hw-board-caption">
+        Raspberry Pi 5 虛擬裝置示意圖
+        </p>
+
+    </div>
+
+    <!-- LED 與蜂鳴器 -->
+
+    <div class="hw-control-grid">
+
+        <div class="hw-control-card">
+
+        <div class="hw-control-title">
+            💡 LED 燈號
+        </div>
+
+        <div id="hw-led-indicator"
+            class="hw-indicator">
+        </div>
+
+        <strong id="hw-led-state"
+                class="hw-state-text">
+            OFF
+        </strong>
+
+        <button type="button"
+                id="hw-led-button"
+                class="hw-button hw-secondary-button"
+                disabled>
+            開啟 LED
+        </button>
+
+        </div>
+
+        <div class="hw-control-card">
+
+        <div class="hw-control-title">
+            🔊 蜂鳴器
+        </div>
+
+        <div id="hw-buzzer-indicator"
+            class="hw-indicator">
+        </div>
+
+        <strong id="hw-buzzer-state"
+                class="hw-state-text">
+            OFF
+        </strong>
+
+        <button type="button"
+                id="hw-buzzer-button"
+                class="hw-button hw-secondary-button"
+                disabled>
+            開啟蜂鳴器
+        </button>
+
+        </div>
+
+    </div>
+
+    <!-- 模擬實體按鈕 -->
+
+    <button type="button"
+            id="hw-trigger-button"
+            class="hw-button hw-trigger-button"
+            disabled>
+        🎁 模擬實體盲盒按鈕
+    </button>
+    
+
+    <!-- =====================================
+        智慧旅行盲盒 2.0 執行進度
+    ====================================== -->
+
+    <div id="hw-workflow-panel"
+        class="hw-workflow-panel">
+
+    <div class="hw-workflow-header">
+
+        <div>
+        <h3>智慧旅行盲盒執行進度</h3>
+        <p>AI × IoT 智慧旅行整合系統</p>
+        </div>
+
+        <strong id="hw-progress-percent">
+        0%
+        </strong>
+
+    </div>
+
+    <!-- 進度條 -->
+
+    <div class="hw-progress-track"
+        id="hw-progress-track"
+        role="progressbar"
+        aria-label="旅行盲盒執行進度"
+        aria-valuemin="0"
+        aria-valuemax="100"
+        aria-valuenow="0">
+
+        <div id="hw-progress-bar"
+            class="hw-progress-bar">
+        </div>
+
+    </div>
+
+    <!-- 第一階段 -->
+
+    <div class="hw-workflow-step"
+        id="hw-step-1">
+
+        <div class="hw-step-icon">💻</div>
+
+        <div class="hw-step-content">
+
+        <strong>01｜硬體裝置觸發</strong>
+
+        <p>啟動虛擬 LED 與蜂鳴器</p>
+
+        </div>
+
+        <span class="hw-step-status"
+            id="hw-step-status-1">
+        等待中
+        </span>
+
+    </div>
+
+    <!-- 第二階段 -->
+
+    <div class="hw-workflow-step"
+        id="hw-step-2">
+
+        <div class="hw-step-icon">🎁</div>
+
+        <div class="hw-step-content">
+
+        <strong>02｜旅行目的地抽選</strong>
+
+        <p>依照旅遊條件隨機抽選目的地</p>
+
+        </div>
+
+        <span class="hw-step-status"
+            id="hw-step-status-2">
+        等待中
+        </span>
+
+    </div>
+
+    <!-- 第三階段 -->
+
+    <div class="hw-workflow-step"
+        id="hw-step-3">
+
+        <div class="hw-step-icon">✨</div>
+
+        <div class="hw-step-content">
+
+        <strong>03｜Gemini AI 行程生成</strong>
+
+        <p>生成專屬旅行行程與建議</p>
+
+        </div>
+
+        <span class="hw-step-status"
+            id="hw-step-status-3">
+        等待中
+        </span>
+
+    </div>
+
+    <!-- 第四階段 -->
+
+    <div class="hw-workflow-step"
+        id="hw-step-4">
+
+        <div class="hw-step-icon">🏁</div>
+
+        <div class="hw-step-content">
+
+        <strong>04｜旅行盲盒完成</strong>
+
+        <p>顯示完整旅行盲盒成果</p>
+
+        </div>
+
+        <span class="hw-step-status"
+            id="hw-step-status-4">
+        等待中
+        </span>
+
+    </div>
+
+    <!-- 抽選目的地 -->
+
+    <div id="hw-workflow-destination"
+        class="hw-workflow-destination"
+        hidden>
+
+        <span>本次抽選目的地</span>
+
+        <strong id="hw-destination-name">
+        尚未抽選
+        </strong>
+
+    </div>
+
+    <!-- 即時整合訊息 -->
+
+    <div id="hw-integration-status"
+        class="hw-integration-status"
+        role="status"
+        aria-live="polite">
+
+        準備就緒，等待開啟旅行盲盒。
+
+    </div>
+
+    </div>
+
+    <!-- 操作紀錄 -->
+
+    <div class="hw-info-grid hw-record-grid">
+
+        <div class="hw-info-card">
+        <span>按鈕觸發次數</span>
+        <strong id="hw-button-count">0 次</strong>
+        </div>
+
+        <div class="hw-info-card">
+        <span>最近觸發時間</span>
+        <strong id="hw-last-trigger">
+            尚未觸發
+        </strong>
+        </div>
+
+    </div>
+
+    <!-- 操作訊息 -->
+
+    <div id="hw-message"
+        class="hw-message"
+        role="status"
+        aria-live="polite">
+        正在連接硬體控制 API...
+    </div>
+
+    <!-- 其他操作 -->
+
+    <div class="hw-action-row">
+
+        <button type="button"
+                id="hw-refresh-button"
+                class="hw-button hw-secondary-button">
+        🔄 更新裝置狀態
+        </button>
+
+        <button type="button"
+                id="hw-reset-button"
+                class="hw-button hw-reset-button"
+                disabled>
+        重設裝置
+        </button>
+
+    </div>
+
+    <div class="hw-footer">
+        目前支援虛擬硬體模擬模式，
+        無須連接實體 Raspberry Pi 5。
+    </div>
+
+    </section>
+
+    <!-- Raspberry Pi 硬體控制程式 -->
+    <script src="./hardware.js" defer></script>
+
+</body>
+</html>
