@@ -637,43 +637,43 @@ LED 與蜂鳴器控制請求範例：
 
 ### 1. 網站首頁
 
-![網站首頁](docs/screenshots/01-homepage.png)
+![網站首頁](docs/screenshots/01-homepage.png.png)
 
 ### 2. 個人化旅遊條件設定
 
-![旅遊條件設定](docs/screenshots/02-travel-settings.png)
+![旅遊條件設定](docs/screenshots/02-travel-settings.png.png)
 
 ### 3. 旅行盲盒抽選結果
 
-![旅行盲盒](docs/screenshots/03-mystery-box.png)
+![旅行盲盒](docs/screenshots/03-mystery-box.png.png)
 
 ### 4. Gemini AI 智慧行程規劃
 
-![AI 行程規劃](docs/screenshots/04-ai-itinerary.png)
+![AI 行程規劃](docs/screenshots/04-ai-itinerary.png.png)
 
 ### 5. 互動式地圖與景點導航
 
-![互動式地圖](docs/screenshots/05-map.png)
+![互動式地圖](docs/screenshots/05-map.png.png)
 
 ### 6. 天氣資訊整合
 
-![天氣資訊](docs/screenshots/06-weather.png)
+![天氣資訊](docs/screenshots/06-weather.png.png)
 
 ### 7. 訂房與訂票平台整合
 
-![訂房訂票](docs/screenshots/07-booking.png)
+![訂房訂票](docs/screenshots/07-booking.png.png)
 
 ### 8. 收藏與歷史紀錄
 
-![收藏與歷史紀錄](docs/screenshots/08-history.png)
+![收藏與歷史紀錄](docs/screenshots/08-history.png.png)
 
 ### 9. AIoT 智慧盲盒控制中心
 
-![AIoT 虛擬硬體控制](docs/screenshots/09-aiot-control.png)
+![AIoT 虛擬硬體控制](docs/screenshots/09-aiot-control.png.png)
 
 ### 10. 自動化測試成果
 
-![自動化測試](docs/screenshots/10-test-results.png)
+![自動化測試](docs/screenshots/10-test-results.png.png)
 
 ### 測試成果統計
 
